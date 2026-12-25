@@ -17,7 +17,7 @@
 | Tool | What it does | Model |
 |---|---|---|
 | **Summarise** | Shortens long text | `t5-base` |
-| **Translate** | English to 24 languages of India | `nllb-200-distilled-600M` |
+| **Translate** | English to 22 languages used in India | `nllb-200-distilled-600M` |
 | **Ask a document** | Answers questions about a `.txt` file | `distilbert-base-uncased-distilled-squad` |
 
 <details>
@@ -31,8 +31,8 @@ Use Python 3.9 to 3.12. The first run downloads the models, so it takes a while.
 git clone https://github.com/Tushar-exists/NLP-Toolkit.git
 cd NLP-Toolkit
 python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
-pip install torch gradio transformers sentencepiece
-python PT.py     # http://127.0.0.1:7860
+pip install -r requirements.txt
+python app.py    # http://127.0.0.1:7860
 ```
 
 </details>
