@@ -15,4 +15,14 @@ jobs:
       - run: pip install "gradio>=5" "transformers>=4.40,<5" sentencepiece pytest ruff
       - run: ruff check .
       - run: python -c "import app; app.build()"
-      - run: pytest -q
+      - run: pytest -q test_tools.py
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q -s smoke_test.py
